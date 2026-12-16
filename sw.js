@@ -1,0 +1,1 @@
+self.addEventListener('install',e=>e.waitUntil(caches.open('transit-v1').then(c=>c.addAll(['./','./index.html','./data/transit.json','./manifest.json','./icon.svg']))));self.addEventListener('fetch',e=>{if(new URL(e.request.url).origin===location.origin&&e.request.method==='GET')e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})
